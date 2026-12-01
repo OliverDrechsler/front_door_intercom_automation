@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: ["ci build and test code"]
     types: [completed]
+    branches: [master]
 
 defaults:
   run:
