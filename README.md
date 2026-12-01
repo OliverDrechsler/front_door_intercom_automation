@@ -320,6 +320,8 @@ You can run the the cli script `encrypt_decrypt_password_with_base32.py` in `too
 Than you get a base32 hashed password.  
 Please store this password in the `config.yaml` under section `otp:` `password:`
 
+> **Important:** Generate the original secret with at least **112 bits of entropy**. Use at least **20 cryptographically random alphanumeric characters** as input to the Base32 tool; a memorable password or a merely long phrase is not sufficient.
+
 For further docu refer to [docs/one_time_password_setup.md](docs/one_time_password_setup.md) on GitHub or [the GitHub Pages version](https://oliverdrechsler.github.io/front_door_intercom_automation/docs/one_time_password_setup.html)
 
 ## Cameras

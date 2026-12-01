@@ -15,6 +15,9 @@ otp:
   interval: 30
   hash_type: sha256
 ```
+
+> **Important:** The original secret entered into the Base32 tool must have at least **112 bits of entropy**. Use at least **20 cryptographically random alphanumeric characters** as input. Do not use a memorable password, name, or phrase; Base32 encoding does not add entropy.
+
 - The `password` is your generated base32 hashed password
 - The `length` is the length of the one time password code.  
   By default mostly used is 6 but it recommended to use a higher value upt to 10.
