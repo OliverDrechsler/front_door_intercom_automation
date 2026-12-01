@@ -46,6 +46,7 @@ class ReceivingMessage():
         camera_get_list: list[str] = ["camera_get", "Camera_get", "CAMERA_GET"]
         camera_switch_list: list[str] = ["camera_switch", "Camera_switch", "CAMERA_SWITCH"]
         camera_set_list: list[str] = ["camera_set", "Camera_set", "CAMERA_SET"]
+        queue_list: list[str] = ["queue", "Queue", "QUEUE"]
         help_list: list[str] = ["help", "Help", "HELP"]
         restart_list: list[str] = ["restart", "Restart", "RESTART"]
         self.foto_command = self.bot.message_handler(commands=foto_list)(self.take_foto)
@@ -61,6 +62,7 @@ class ReceivingMessage():
         self.camera_get_command = self.bot.message_handler(commands=camera_get_list)(self.get_camera_config)
         self.camera_switch_command = self.bot.message_handler(commands=camera_switch_list)(self.switch_camera)
         self.camera_set_command = self.bot.message_handler(commands=camera_set_list)(self.set_camera_config)
+        self.queue_command = self.bot.message_handler(commands=queue_list)(self.list_queued_tasks)
         self.help_command = self.bot.message_handler(commands=help_list)(self.send_help)
         self.restart_command = self.bot.message_handler(commands=restart_list)(self.restart)
         self.message_request = self.bot.message_handler(func=lambda message: message.content_type == "text")(
@@ -261,10 +263,95 @@ class ReceivingMessage():
             "/camera_get  # shows camera config\n"
             "/camera_switch  # switches active camera between blink and picam\n"
             "/camera_set <section> <option> <on|off>  # changes camera config option\n"
+            "/queue  # lists pending tasks (admin only)\n"
             "/restart  # restart the application (admin only)\n"
             "/help  # this help\n"
         )
         self.bot.send_message(chat_id=message.chat.id, text=help_text)
+
+    def list_queued_tasks(self, message: telebot.types.Message) -> None:
+        """List pending tasks in the camera and door queues for admins."""
+        self.__log_command_received(message)
+        if not self.__is_admin(message=message):
+            return
+
+        try:
+            camera_snapshot = self.__snapshot_camera_queue()
+            try:
+                camera_tasks_future = asyncio.run_coroutine_threadsafe(camera_snapshot, self.loop)
+            except Exception:
+                camera_snapshot.close()
+                raise
+            camera_tasks = camera_tasks_future.result(timeout=5)
+            with self.door_open_task_queue.mutex:
+                door_tasks = list(self.door_open_task_queue.queue)
+        except Exception:
+            self.logger.exception("Failed to inspect task queues")
+            self.bot.reply_to(message=message, text="Could not read task queues.")
+            return
+
+        lines = [
+            f"Total queued tasks: {len(camera_tasks) + len(door_tasks)}",
+            f"Camera queue: {len(camera_tasks)}",
+            f"Door-open queue: {len(door_tasks)}",
+            "",
+            "Camera tasks:",
+        ]
+        lines.extend(
+            f"{index}. {self.__describe_queued_task(task)}"
+            for index, task in enumerate(camera_tasks, start=1)
+        )
+        if not camera_tasks:
+            lines.append("- none")
+
+        lines.extend(["", "Door-open tasks:"])
+        lines.extend(
+            f"{index}. {self.__describe_queued_task(task)}"
+            for index, task in enumerate(door_tasks, start=1)
+        )
+        if not door_tasks:
+            lines.append("- none")
+
+        self.__send_queue_report(message, lines)
+
+    async def __snapshot_camera_queue(self) -> list[object]:
+        """Copy the asyncio queue while running on its event loop."""
+        return list(self.camera_task_queue_async._queue)
+
+    @staticmethod
+    def __describe_queued_task(task: object) -> str:
+        if isinstance(task, Camera_Task):
+            options = [
+                name
+                for name in ("photo", "blink_photo", "picam_photo")
+                if getattr(task, name)
+            ]
+            if task.blink_mfa:
+                options.append("blink_mfa=set")
+            return f"Camera_Task ({', '.join(options) or 'no options'})"
+        if isinstance(task, Open_Door_Task):
+            return f"Open_Door_Task (open={task.open})"
+        if task is None:
+            return "Shutdown sentinel"
+        return type(task).__name__
+
+    def __send_queue_report(self, message: telebot.types.Message, lines: list[str]) -> None:
+        """Send queue report in Telegram-safe chunks."""
+        chunks: list[str] = []
+        current_chunk = ""
+        for line in lines:
+            candidate = f"{current_chunk}\n{line}" if current_chunk else line
+            if len(candidate) > 4000 and current_chunk:
+                chunks.append(current_chunk)
+                current_chunk = line
+            else:
+                current_chunk = candidate
+        if current_chunk:
+            chunks.append(current_chunk)
+
+        self.bot.reply_to(message=message, text=chunks[0])
+        for chunk in chunks[1:]:
+            self.bot.send_message(chat_id=message.chat.id, text=chunk)
 
     def restart(self, message: telebot.types.Message) -> None:
         """Request a full application restart from a configured admin."""

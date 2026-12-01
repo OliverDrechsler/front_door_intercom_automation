@@ -8,7 +8,7 @@ import tempfile
 import os
 import telebot
 from config import config_util
-from config.data_class import Camera_Task
+from config.data_class import Camera_Task, Open_Door_Task
 from bot.receive_msg import ReceivingMessage
 
 
@@ -479,6 +479,50 @@ class TestReceivingMessage(unittest.TestCase):
         self.assertFalse(self.shutdown_event.is_set())
         self.bot.reply_to.assert_not_called()
         self.bot.stop_polling.assert_not_called()
+
+    @patch('telebot.types.Message')
+    def test_list_queued_tasks_for_admin(self, MockMessage):
+        mock_message = MockMessage()
+        mock_message.chat.id = "123456"
+        mock_message.from_user.id = "333"
+        mock_message.text = "/queue"
+        self.receiving_message.camera_task_queue_async = asyncio.Queue()
+        self.receiving_message.camera_task_queue_async.put_nowait(
+            Camera_Task(photo=True, blink_mfa="sensitive-token")
+        )
+        self.door_open_task_queue.put(Open_Door_Task(open=True))
+
+        def run_coroutine(coroutine, loop):
+            future = Future()
+            try:
+                future.set_result(loop.run_until_complete(coroutine))
+            except Exception as error:
+                future.set_exception(error)
+            return future
+
+        with patch('bot.receive_msg.asyncio.run_coroutine_threadsafe', side_effect=run_coroutine):
+            self.receiving_message.list_queued_tasks(mock_message)
+
+        report = self.bot.reply_to.call_args.kwargs["text"]
+        self.assertIn("Total queued tasks: 2", report)
+        self.assertIn("Camera queue: 1", report)
+        self.assertIn("Door-open queue: 1", report)
+        self.assertIn("Camera_Task (photo, blink_mfa=set)", report)
+        self.assertIn("Open_Door_Task (open=True)", report)
+        self.assertNotIn("sensitive-token", report)
+
+    @patch('telebot.types.Message')
+    def test_list_queued_tasks_ignores_non_admin(self, MockMessage):
+        mock_message = MockMessage()
+        mock_message.chat.id = "123456"
+        mock_message.from_user.id = "111"
+        mock_message.text = "/queue"
+
+        with patch('bot.receive_msg.asyncio.run_coroutine_threadsafe') as run_coroutine:
+            self.receiving_message.list_queued_tasks(mock_message)
+
+        run_coroutine.assert_not_called()
+        self.bot.reply_to.assert_not_called()
 
     def test_schedule_camera_task_logs_scheduling_failure(self):
         with patch('bot.receive_msg.asyncio.run_coroutine_threadsafe',
