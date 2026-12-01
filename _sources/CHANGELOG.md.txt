@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.24 - Release 2.1.24 (2026-12-01)
+
+#### Changes
+- Feature/restart_app_on_admin_request_and_added_notice_about_totp_min_req_secret_length (#283)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/46628185986
+
+
+
 ## 2.1.23 - Release 2.1.23 (2026-11-24)
 
 #### Changes
@@ -572,27 +585,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 - chore: update CHANGELOG for PR #237 (#238)
 
 **Version bump type:** default patch
-
-
-
-## 1.11.1 - Release 1.11.1 (2025-11-25)
-
-#### Changes
-- Fix/release process1 (#239)
-- Fix/release process1 (#237)
-- fix/release_process1: savepoint (#235)
-- Feature/ci release pipelines (#234)
-- Feature/ci release pipelines (#233)
-- Update pyyaml from 6.0.2 to 6.0.3 (#227)
-- Update click from 8.2.2 to 8.3.0 (#225)
-- Scheduled weekly dependency update for week 37 (#224)
-- Scheduled weekly dependency update for week 36 (#223)
-- Update camera.py (#222)
-- Scheduled weekly dependency update for week 30 (#221)
-- fix: requirements.txt to reduce vulnerabilities (#220)
-- fix: requirements.txt to reduce vulnerabilities (#219)
-
-**Version bump type:** patch
 
 
 
