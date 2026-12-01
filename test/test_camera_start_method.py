@@ -2,14 +2,14 @@ import asyncio
 import pytest
 from unittest.mock import MagicMock, patch, AsyncMock
 from config.data_class import Camera_Task, Message_Task
-from config.config_util import Configuration
 from camera.camera import Camera
+from test.configuration_factory import create_test_configuration
 
 
 @pytest.fixture
 def camera_setup():
     # Setup
-    config = Configuration()
+    config = create_test_configuration()
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     camera_queue = asyncio.Queue()
