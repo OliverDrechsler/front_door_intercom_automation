@@ -380,6 +380,7 @@ Telegram users:
 - `/camera_get` = show current camera config (active default camera and related options)
 - `/camera_switch` = switch `photo_general.default_camera_type` between `blink` and `picam` (admin only)
 - `/camera_set <section> <option> <on|off>` = update camera options and store in `config.yaml` (admin only)
+- `/restart` = gracefully stop the application and restart the process (admin only)
   - supported section/option keys:
     - `photo_general enable_detect_daylight`
     - `blink enabled`

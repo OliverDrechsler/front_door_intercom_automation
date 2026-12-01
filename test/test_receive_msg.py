@@ -16,6 +16,7 @@ class TestReceivingMessage(unittest.TestCase):
 
     def setUp(self):
         self.shutdown_event = threading.Event()
+        self.restart_event = threading.Event()
         self.config = Mock(spec=config_util.Configuration)
         self.loop = asyncio.new_event_loop()
         self.camera_task_queue_async = AsyncMock(asyncio.Queue)
@@ -27,7 +28,7 @@ class TestReceivingMessage(unittest.TestCase):
         self.config.telegram_chat_nr = 123456
         self.config.allowed_user_ids = {"user1": "111", "user2": "222", "admin_user": "333"}
         self.config.admin_users = ["admin_user"]
-        self.config.otp_password = "base32secret3232"
+        self.config.otp_password = "base32secretlengthlongerthan20char"
         self.config.otp_length = 6
         self.config.hash_type = 'sha1'
         self.config.otp_interval = 30
@@ -43,7 +44,8 @@ class TestReceivingMessage(unittest.TestCase):
             self.config,
             self.loop,
             self.camera_task_queue_async,
-            self.door_open_task_queue
+            self.door_open_task_queue,
+            self.restart_event,
         )
 
     @staticmethod
@@ -366,6 +368,7 @@ class TestReceivingMessage(unittest.TestCase):
         self.assertIn("/camera_get", kwargs["text"])
         self.assertIn("/camera_switch", kwargs["text"])
         self.assertIn("/camera_set", kwargs["text"])
+        self.assertIn("/restart", kwargs["text"])
         self.assertIn("/help", kwargs["text"])
 
     @patch('telebot.types.Message')
@@ -448,6 +451,34 @@ class TestReceivingMessage(unittest.TestCase):
             message=mock_message,
             text="Usage: /camera_set <section> <option> <on|off>",
         )
+
+    @patch('telebot.types.Message')
+    def test_restart_requests_full_restart_for_admin(self, MockMessage):
+        mock_message = MockMessage()
+        mock_message.chat.id = "123456"
+        mock_message.from_user.id = "333"
+        mock_message.text = "/restart"
+
+        self.receiving_message.restart(mock_message)
+
+        self.assertTrue(self.restart_event.is_set())
+        self.assertTrue(self.shutdown_event.is_set())
+        self.bot.reply_to.assert_called_once_with(message=mock_message, text="Restarting application...")
+        self.bot.stop_polling.assert_called_once()
+
+    @patch('telebot.types.Message')
+    def test_restart_ignores_non_admin(self, MockMessage):
+        mock_message = MockMessage()
+        mock_message.chat.id = "123456"
+        mock_message.from_user.id = "111"
+        mock_message.text = "/restart"
+
+        self.receiving_message.restart(mock_message)
+
+        self.assertFalse(self.restart_event.is_set())
+        self.assertFalse(self.shutdown_event.is_set())
+        self.bot.reply_to.assert_not_called()
+        self.bot.stop_polling.assert_not_called()
 
     def test_schedule_camera_task_logs_scheduling_failure(self):
         with patch('bot.receive_msg.asyncio.run_coroutine_threadsafe',

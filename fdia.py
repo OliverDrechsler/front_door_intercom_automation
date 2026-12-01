@@ -6,7 +6,6 @@ import os
 import queue
 import sys
 import threading
-import time
 from argparse import ArgumentParser
 
 import certifi
@@ -164,7 +163,8 @@ def __thread_door_bell(shutdown_event: threading.Event, config: config_util.Conf
 
 
 def __thread_receive_telegram_msg(shutdown_event: threading.Event, config: config_util.Configuration, loop,
-                                camera_task_queue_async: asyncio.Queue, door_open_task_queue: queue.Queue):
+                                camera_task_queue_async: asyncio.Queue, door_open_task_queue: queue.Queue,
+                                restart_event: threading.Event):
     """
     Starts receiving messages from the Telegram Bot using the provided parameters.
 
@@ -181,7 +181,8 @@ def __thread_receive_telegram_msg(shutdown_event: threading.Event, config: confi
     logger.info(msg="start Telegram Bot receiving messages")
     receive_msg.ReceivingMessage(shutdown_event=shutdown_event, config=config, loop=loop,
                                  camera_task_queue_async=camera_task_queue_async,
-                                 door_open_task_queue=door_open_task_queue).start()
+                                 door_open_task_queue=door_open_task_queue,
+                                 restart_event=restart_event).start()
 
 
 def __thread_send_telegram_msg(shutdown_event: threading.Event, config: config_util.Configuration, loop,
@@ -276,6 +277,7 @@ def main() -> None:
 
     # Define a global shutdown flag
     shutdown_event = threading.Event()
+    restart_event = threading.Event()
 
     message_task_queue = queue.Queue()
     door_open_task_queue = queue.Queue()
@@ -303,7 +305,7 @@ def main() -> None:
 
     logger.debug("creating Telegram Bot receiving thread")
     receive_msg_thread = threading.Thread(target=__thread_receive_telegram_msg,
-        args=(shutdown_event, config, loop, camera_task_queue_async, door_open_task_queue))
+        args=(shutdown_event, config, loop, camera_task_queue_async, door_open_task_queue, restart_event))
     logger.info("start Telegram Bot receiving thread")
     receive_msg_thread.start()
 
@@ -329,12 +331,10 @@ def main() -> None:
         web_thread.start()
 
     try:
-        while True:
-            time.sleep(0.01)  # Keep the main thread alive
-
+        shutdown_event.wait()
     except KeyboardInterrupt:
         logger.info("Keyboard Interrupt received")
-
+    finally:
         logger.info("Shutting down...")
         shutdown_event.set()
 
@@ -356,7 +356,13 @@ def main() -> None:
             web_app.shutdown()
             web_thread.join()
 
-        os._exit(0)
+    if restart_event.is_set():
+        logger.info("Restarting application process")
+        if getattr(sys, "frozen", False):
+            restart_args = [sys.executable, *sys.argv[1:]]
+        else:
+            restart_args = [sys.executable, *sys.argv]
+        os.execv(sys.executable, restart_args)
 
 
 if __name__ == "__main__":

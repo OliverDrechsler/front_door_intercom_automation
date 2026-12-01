@@ -21,10 +21,13 @@ class ReceivingMessage():
     telebot.apihelper.RETRY_ON_ERROR = True
 
     def __init__(self, shutdown_event: threading.Event, config: config_util.Configuration, loop,
-                 camera_task_queue_async: asyncio.Queue, door_open_task_queue: queue.Queue) -> None:
+                 camera_task_queue_async: asyncio.Queue, door_open_task_queue: queue.Queue,
+                 restart_event: threading.Event | None = None) -> None:
         """Initial class definition."""
         self.logger: logging.Logger = logging.getLogger(name="ReceivingMessage")
         self.config: config_util.Configuration = config
+        self.shutdown_event = shutdown_event
+        self.restart_event = restart_event if restart_event is not None else threading.Event()
         self.loop = loop
         self.camera_task_queue_async: asyncio.Queue = camera_task_queue_async
         self.door_open_task_queue = door_open_task_queue
@@ -44,6 +47,7 @@ class ReceivingMessage():
         camera_switch_list: list[str] = ["camera_switch", "Camera_switch", "CAMERA_SWITCH"]
         camera_set_list: list[str] = ["camera_set", "Camera_set", "CAMERA_SET"]
         help_list: list[str] = ["help", "Help", "HELP"]
+        restart_list: list[str] = ["restart", "Restart", "RESTART"]
         self.foto_command = self.bot.message_handler(commands=foto_list)(self.take_foto)
         self.blink_command = self.bot.message_handler(commands=blink_list)(self.take_blink_foto)
         self.picam_command = self.bot.message_handler(commands=picam_list)(self.take_picam_foto)
@@ -58,6 +62,7 @@ class ReceivingMessage():
         self.camera_switch_command = self.bot.message_handler(commands=camera_switch_list)(self.switch_camera)
         self.camera_set_command = self.bot.message_handler(commands=camera_set_list)(self.set_camera_config)
         self.help_command = self.bot.message_handler(commands=help_list)(self.send_help)
+        self.restart_command = self.bot.message_handler(commands=restart_list)(self.restart)
         self.message_request = self.bot.message_handler(func=lambda message: message.content_type == "text")(
             self.receive_any_msg_text)
 
@@ -256,9 +261,21 @@ class ReceivingMessage():
             "/camera_get  # shows camera config\n"
             "/camera_switch  # switches active camera between blink and picam\n"
             "/camera_set <section> <option> <on|off>  # changes camera config option\n"
+            "/restart  # restart the application (admin only)\n"
             "/help  # this help\n"
         )
         self.bot.send_message(chat_id=message.chat.id, text=help_text)
+
+    def restart(self, message: telebot.types.Message) -> None:
+        """Request a full application restart from a configured admin."""
+        self.__log_command_received(message)
+        if not self.__is_admin(message=message):
+            return
+
+        self.bot.reply_to(message=message, text="Restarting application...")
+        self.restart_event.set()
+        self.shutdown_event.set()
+        self.bot.stop_polling()
 
     def get_camera_config(self, message: telebot.types.Message) -> None:
         """Send current camera configuration state."""
