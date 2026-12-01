@@ -1,5 +1,31 @@
 # ChangeLog
 
+## 2.1.23 - Release 2.1.23 (2026-11-24)
+
+#### Changes
+- Bump certifi from 2026.10.23 to 2026.11.20 (#281)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/45342343671
+
+
+
+## 2.1.22 - Release 2.1.22 (2026-11-24)
+
+#### Changes
+- Bump pyyaml from 6.0.3 to 6.0.4 (#280)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/45342244141
+
+
+
 ## 2.1.21 - Release 2.1.21 (2026-11-18)
 
 #### Changes
@@ -568,33 +594,5 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 
 **Version bump type:** patch
 
-
-
-## 1.11 - 1.11 (2025-06-10)
-
-<!-- Release notes generated using configuration in .github/release.yml at master -->
-
-### What's Changed
-#### 🏕 Features
-* Scheduled weekly dependency update for week 19 by @pyup-bot in https://github.com/OliverDrechsler/front_door_intercom_automation/pull/217
-* Scheduled weekly dependency update for week 23 by @pyup-bot in https://github.com/OliverDrechsler/front_door_intercom_automation/pull/218
-
-
-**Full Changelog**: https://github.com/OliverDrechsler/front_door_intercom_automation/compare/1.10...1.11
-
-
-## 1.10 - 1.10 (2025-05-11)
-
-### What's Changed
-#### 🏕 Features
-* dependency update 
-   - https://github.com/OliverDrechsler/front_door_intercom_automation/pull/209
-   - https://github.com/OliverDrechsler/front_door_intercom_automation/pull/210
-   - https://github.com/OliverDrechsler/front_door_intercom_automation/pull/211
-   - https://github.com/OliverDrechsler/front_door_intercom_automation/pull/215
-   - https://github.com/OliverDrechsler/front_door_intercom_automation/pull/216
-
-
-**Full Changelog**: https://github.com/OliverDrechsler/front_door_intercom_automation/compare/1.0.9...1.10
 
 

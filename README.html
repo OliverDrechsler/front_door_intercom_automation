@@ -581,6 +581,9 @@ Handle this file careful since there is your blink secret stored.</p>
 You can run the the cli script <code class="docutils literal notranslate"><span class="pre">encrypt_decrypt_password_with_base32.py</span></code> in <code class="docutils literal notranslate"><span class="pre">tools</span></code> directory.
 Than you get a base32 hashed password.<br />
 Please store this password in the <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> under section <code class="docutils literal notranslate"><span class="pre">otp:</span></code> <code class="docutils literal notranslate"><span class="pre">password:</span></code></p>
+<blockquote>
+<div><p><strong>Important:</strong> Generate the original secret with at least <strong>112 bits of entropy</strong>. Use at least <strong>20 cryptographically random alphanumeric characters</strong> as input to the Base32 tool; a memorable password or a merely long phrase is not sufficient.</p>
+</div></blockquote>
 <p>For further docu refer to <span class="xref myst">docs/one_time_password_setup.md</span> on GitHub or <a class="reference external" href="https://oliverdrechsler.github.io/front_door_intercom_automation/docs/one_time_password_setup.html">the GitHub Pages version</a></p>
 </section>
 </section>
@@ -640,7 +643,8 @@ Telegram users:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">/disable</span> <span class="pre">&lt;username&gt;</span></code> = deactivate a configured Telegram user</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">/camera_get</span></code> = show current camera config (active default camera and related options)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">/camera_switch</span></code> = switch <code class="docutils literal notranslate"><span class="pre">photo_general.default_camera_type</span></code> between <code class="docutils literal notranslate"><span class="pre">blink</span></code> and <code class="docutils literal notranslate"><span class="pre">picam</span></code> (admin only)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/camera_set</span> <span class="pre">&lt;section&gt;</span> <span class="pre">&lt;option&gt;</span> <span class="pre">&lt;on|off&gt;</span></code> = update camera options and store in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> (admin only)</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">/camera_set</span> <span class="pre">&lt;section&gt;</span> <span class="pre">&lt;option&gt;</span> <span class="pre">&lt;on|off&gt;</span></code> = update camera options and store in <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code> (admin only)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/restart</span></code> = gracefully stop the application and restart the process (admin only)</p>
 <ul>
 <li><p>supported section/option keys:</p>
 <ul>

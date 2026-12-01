@@ -121,7 +121,7 @@
 <span id="bot-receive-msg-module"></span><h2>bot.receive_msg module<a class="headerlink" href="#module-bot.receive_msg" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="bot.receive_msg.ReceivingMessage">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bot.receive_msg.</span></span><span class="sig-name descname"><span class="pre">ReceivingMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shutdown_event</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera_task_queue_async</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_open_task_queue</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bot.receive_msg.ReceivingMessage" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">bot.receive_msg.</span></span><span class="sig-name descname"><span class="pre">ReceivingMessage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shutdown_event</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera_task_queue_async</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_open_task_queue</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restart_event</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bot.receive_msg.ReceivingMessage" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Receiving Telegram Bot messages</p>
 <dl class="field-list simple">
@@ -131,6 +131,7 @@
 <li><p><strong>config</strong> (<em>config_util.Configuration</em>)</p></li>
 <li><p><strong>camera_task_queue_async</strong> (<em>asyncio.Queue</em>)</p></li>
 <li><p><strong>door_open_task_queue</strong> (<em>queue.Queue</em>)</p></li>
+<li><p><strong>restart_event</strong> (<em>threading.Event</em><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -351,6 +352,20 @@ message (telebot.types.Message): the message received</p>
 <dt class="sig sig-object py" id="bot.receive_msg.ReceivingMessage.send_help">
 <span class="sig-name descname"><span class="pre">send_help</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bot.receive_msg.ReceivingMessage.send_help" title="Link to this definition"></a></dt>
 <dd><p>Send list of available bot commands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="bot.receive_msg.ReceivingMessage.restart">
+<span class="sig-name descname"><span class="pre">restart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#bot.receive_msg.ReceivingMessage.restart" title="Link to this definition"></a></dt>
+<dd><p>Request a full application restart from a configured admin.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>)</p>
