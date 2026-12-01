@@ -4,6 +4,7 @@ import base64
 import json
 import logging
 import os
+import re
 import sys
 from collections import ChainMap
 from typing import Any
@@ -46,7 +47,7 @@ class Configuration:
         )
         self.telegram_take_photo_on_door_open_request: bool = self.config["telegram"]["take_photo_on_door_open_request"]
 
-        self.otp_password: str = self.config["otp"]["password"]
+        self.otp_password: str = self.__validate_totp_password(self.config["otp"]["password"])
         self.otp_length: int = self.config["otp"]["length"]
         self.otp_interval: int = self.config["otp"]["interval"]
         self.hash_type: str = self.config["otp"]["hash_type"]
@@ -467,6 +468,28 @@ class Configuration:
         :type new_password: string
         """
         return (base64.b32encode(new_password.upper().encode("UTF-8"))).decode("UTF-8")
+
+    @staticmethod
+    def __validate_totp_password(password: Any) -> str:
+        """Validate Base32 syntax and minimum key length before OTP use."""
+        if not isinstance(password, str):
+            raise YamlReadError("otp.password must be a valid Base32 TOTP secret of at least 112 bits")
+
+        normalized_password = password.upper()
+        match = re.fullmatch(r"([A-Z2-7]+)(={0,6})", normalized_password)
+        if match is None:
+            raise YamlReadError("otp.password must be a valid Base32 TOTP secret of at least 112 bits")
+
+        secret, padding = match.groups()
+        required_padding = {0: 0, 2: 6, 4: 4, 5: 3, 7: 1}.get(len(secret) % 8)
+        if (
+            required_padding is None
+            or (padding and len(padding) != required_padding)
+            or len(secret) * 5 < 112
+        ):
+            raise YamlReadError("otp.password must be a valid Base32 TOTP secret of at least 112 bits")
+
+        return password
 
     def __write_yaml_config(self, new_password):
         """Writes or updates the config.yaml file with the new provided TOTP password

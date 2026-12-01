@@ -28,7 +28,7 @@ class TestReceivingMessage(unittest.TestCase):
         self.config.telegram_chat_nr = 123456
         self.config.allowed_user_ids = {"user1": "111", "user2": "222", "admin_user": "333"}
         self.config.admin_users = ["admin_user"]
-        self.config.otp_password = "base32secretlengthlongerthan20char"
+        self.config.otp_password = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
         self.config.otp_length = 6
         self.config.hash_type = 'sha1'
         self.config.otp_interval = 30

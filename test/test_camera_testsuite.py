@@ -10,14 +10,14 @@ from zoneinfo import ZoneInfo
 
 from camera.camera import Camera
 from config import Camera_Task
-from config.config_util import Configuration
 from blinkpy.auth import BlinkTwoFARequiredError, UnauthorizedError
+from test.configuration_factory import create_test_configuration
 
 
 class AsyncCameraTestSuite(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
-        self.config = Configuration()
+        self.config = create_test_configuration()
         self.config.timezone = 'Europe/Berlin'
         self.config.lat = 52.5200
         self.config.lon = 13.4050
