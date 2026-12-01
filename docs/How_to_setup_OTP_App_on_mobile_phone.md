@@ -9,6 +9,7 @@
     ![2](_static/OTP_setup_2.PNG)
   
 5. Insert Account Name and your secret as a base32 code.  
+   **Important:** The original secret used to create this Base32 code must have at least **112 bits of entropy**—at least **20 cryptographically random alphanumeric characters** before Base32 encoding. Do not use a memorable password or phrase.
    How to get a base32 code see [docs/one_time_password_setup.md](docs/one_time_password_setup.md)  
     ![3](_static/OTP_setup_3.PNG)
 
