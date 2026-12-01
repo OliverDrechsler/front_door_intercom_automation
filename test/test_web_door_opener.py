@@ -16,7 +16,7 @@ class WebDoorOpenerTestCase(unittest.TestCase):
         cls.mock_config.web_user_dict = {'testuser': 'testpassword'}
         cls.mock_config.get_telegram_user_state = MagicMock(return_value={"enabled": ["testuser"], "disabled": ["disableduser"]})
         cls.mock_config.get_web_user_state = MagicMock(return_value={"enabled": ["testuser"], "disabled": ["disableduser"]})
-        cls.mock_config.otp_password = 'base32secretlengthlongerthan20char'
+        cls.mock_config.otp_password = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ'
         cls.mock_config.otp_length = 6
         cls.mock_config.hash_type = 'sha1'
         cls.mock_config.otp_interval = 30

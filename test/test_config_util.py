@@ -27,7 +27,7 @@ class TestConfiguration(unittest.TestCase):
                 'take_photo_on_door_open_request': True
             },
             'otp': {
-                'password': 'dummy_password',
+                'password': 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',
                 'length': 6,
                 'interval': 30,
                 'hash_type': 'SHA1'
@@ -99,7 +99,7 @@ class TestConfiguration(unittest.TestCase):
         self.assertEqual(self.config.admin_users, ['admin_user'])
         self.assertEqual(self.config.allowed_user_ids, {'user1': '67890'})
         self.assertEqual(self.config.user_state_file, '/dummy/base/path/user_state.json')
-        self.assertEqual(self.config.otp_password, 'dummy_password')
+        self.assertEqual(self.config.otp_password, 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ')
         self.assertEqual(self.config.otp_length, 6)
         self.assertEqual(self.config.otp_interval, 30)
         self.assertEqual(self.config.hash_type, 'SHA1')
@@ -136,6 +136,31 @@ class TestConfiguration(unittest.TestCase):
         self.assertFalse(self.config.flask_session_cookie_secure)
         self.assertEqual(self.config.web_user_dict, {'user1': 'id1', 'user2': 'id2'})
         self.assertEqual(self.config.flask_take_photo_on_door_open_request, True)
+
+    @patch('config.config_util.Configuration._Configuration__get_bundle_base_path', return_value='/dummy/bundle/path/')
+    @patch('config.config_util.Configuration._Configuration__get_base_path', return_value='/dummy/base/path/')
+    @patch('config.config_util.Configuration._Configuration__define_config_file', return_value='/dummy/base/path/config.yaml')
+    @patch(
+        'config.config_util.Configuration._Configuration__read_config',
+        return_value={
+            'general': {},
+            'telegram': {
+                'token': 'dummy_token',
+                'chat_number': 12345,
+                'allowed_user_ids': {},
+                'take_photo_on_door_open_request': False,
+            },
+            'otp': {'password': 'not-valid-base32'},
+        },
+    )
+    def test_initialization_rejects_invalid_totp_secret(self, mock_read_config, mock_define_config_file,
+                                                        mock_get_base_path, mock_get_bundle_base_path):
+        with self.assertRaisesRegex(YamlReadError, 'otp.password must be a valid Base32 TOTP secret of at least 112 bits'):
+            Configuration()
+
+        mock_read_config.return_value['otp']['password'] = 'JBSWY3DPEHPK3PXP'
+        with self.assertRaisesRegex(YamlReadError, 'otp.password must be a valid Base32 TOTP secret of at least 112 bits'):
+            Configuration()
 
     @patch('os.getcwd', return_value='/launch/path')
     @patch('os.path.isfile', side_effect=lambda path: path == '/launch/path/config.yaml')

@@ -19,13 +19,13 @@ class TestTOTPHelperCLI(unittest.TestCase):
         with self.assertRaises(NameError):
             define_config_file()
 
-    @patch('builtins.open', new_callable=mock_open, read_data='otp:\n  password: secret\n  length: 6\n  interval: 30\n  hash_type: sha1')
+    @patch('builtins.open', new_callable=mock_open, read_data='otp:\n  password: GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ\n  length: 6\n  interval: 30\n  hash_type: sha1')
     @patch('yaml.safe_load')
     def test_read_config(self, mock_yaml_load, mock_file):
-        mock_yaml_load.return_value = {'otp': {'password': 'secret', 'length': 6, 'interval': 30, 'hash_type': 'sha1'}}
+        mock_yaml_load.return_value = {'otp': {'password': 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'length': 6, 'interval': 30, 'hash_type': 'sha1'}}
         config = read_config('dummy_path')
         mock_file.assert_called_with(file='dummy_path', mode='r')
-        self.assertEqual(config['otp']['password'], 'secret')
+        self.assertEqual(config['otp']['password'], 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ')
         self.assertEqual(config['otp']['length'], 6)
 
     @patch('tools.totp_helper_cli.read_config')
@@ -33,7 +33,7 @@ class TestTOTPHelperCLI(unittest.TestCase):
     @patch('pyotp.TOTP.now')
     def test_get_otp(self, mock_otp_now, mock_define_config_file, mock_read_config):
         mock_define_config_file.return_value = 'dummy_path'
-        mock_read_config.return_value = {'otp': {'password': 'secret', 'length': 6, 'interval': 30, 'hash_type': 'sha1'}}
+        mock_read_config.return_value = {'otp': {'password': 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'length': 6, 'interval': 30, 'hash_type': 'sha1'}}
         mock_otp_now.return_value = '123456'
 
         runner = CliRunner()
@@ -46,7 +46,7 @@ class TestTOTPHelperCLI(unittest.TestCase):
     @patch('pyotp.TOTP.verify')
     def test_verify_otp(self, mock_otp_verify, mock_define_config_file, mock_read_config):
         mock_define_config_file.return_value = 'dummy_path'
-        mock_read_config.return_value = {'otp': {'password': 'secret', 'length': 6, 'interval': 30, 'hash_type': 'sha1'}}
+        mock_read_config.return_value = {'otp': {'password': 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'length': 6, 'interval': 30, 'hash_type': 'sha1'}}
         mock_otp_verify.return_value = True
 
         runner = CliRunner()
