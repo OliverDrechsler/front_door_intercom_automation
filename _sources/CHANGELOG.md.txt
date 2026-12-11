@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.25 - Release 2.1.25 (2026-12-01)
+
+#### Changes
+- Update/pyotp (#284)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/46637869275
+
+
+
 ## 2.1.24 - Release 2.1.24 (2026-12-01)
 
 #### Changes
@@ -574,15 +587,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 
 #### Changes
 - Feature/new blink authentication changes and update lib versions (#240)
-
-**Version bump type:** default patch
-
-
-
-## 1.11.2 - Release 1.11.2 (2025-11-25)
-
-#### Changes
-- chore: update CHANGELOG for PR #237 (#238)
 
 **Version bump type:** default patch
 
