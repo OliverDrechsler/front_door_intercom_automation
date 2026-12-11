@@ -1,5 +1,31 @@
 # ChangeLog
 
+## 2.1.27 - Release 2.1.27 (2026-12-11)
+
+#### Changes
+- Bump sphinx from 9.1.0 to 9.2.0 (#286)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/48755757708
+
+
+
+## 2.1.26 - Release 2.1.26 (2026-12-11)
+
+#### Changes
+- Bump pyotp from 2.12.2 to 2.12.4 (#285)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/48755703732
+
+
+
 ## 2.1.25 - Release 2.1.25 (2026-12-01)
 
 #### Changes
@@ -567,28 +593,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 - fix/urllib3-streaming-API-improperly-handles-highly-compressed-data: savepoint fix urllib (#242)
 
 **Version bump type:** patch
-
-
-
-## 1.11.4 - Release 1.11.4 (2025-12-01)
-
-#### Changes
-- Update werkzeug from 3.1.3 to 3.1.4 (#241)
-- master: savepoint CHANGELOG update
-- master: savepoint
-- master: savepoint
-- master: savepoint
-
-**Version bump type:** default patch
-
-
-
-## 1.11.3 - Release 1.11.3 (2025-11-25)
-
-#### Changes
-- Feature/new blink authentication changes and update lib versions (#240)
-
-**Version bump type:** default patch
 
 
 
