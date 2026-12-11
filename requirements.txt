@@ -11,7 +11,7 @@ Flask_Session==0.8.0
 Werkzeug==3.1.9
 zipp>=4.1.2
 pyotp==2.12.4
-pyTelegramBotAPI==4.37.1
+pyTelegramBotAPI==4.38.0
 asyncio==4.0.0
 aiohttp==3.14.5
 click==8.5.1
