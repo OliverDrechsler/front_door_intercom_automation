@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.30 - Release 2.1.30 (2026-12-11)
+
+#### Changes
+- Bump pytelegrambotapi from 4.37.1 to 4.38.0 (#288)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/48756531070
+
+
+
 ## 2.1.29 - Release 2.1.29 (2026-12-11)
 
 #### Changes
@@ -589,15 +602,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 
 #### Changes
 - Scheduled weekly dependency update for week 50 (#245)
-
-**Version bump type:** default patch
-
-
-
-## 1.11.7 - Release 1.11.7 (2025-12-09)
-
-#### Changes
-- Feature/pipeline build doc auto update changelog (#244)
 
 **Version bump type:** default patch
 
