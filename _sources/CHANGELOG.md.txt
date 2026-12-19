@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.31 - Release 2.1.31 (2026-12-14)
+
+#### Changes
+- Bump pyotp from 2.12.4 to 2.12.5 (#290)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/49391006565
+
+
+
 ## 2.1.30 - Release 2.1.30 (2026-12-11)
 
 #### Changes
@@ -593,15 +606,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 
 #### Changes
 - Scheduled weekly dependency update for week 01 (#246)
-
-**Version bump type:** default patch
-
-
-
-## 1.11.8 - Release 1.11.8 (2025-12-15)
-
-#### Changes
-- Scheduled weekly dependency update for week 50 (#245)
 
 **Version bump type:** default patch
 
