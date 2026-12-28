@@ -185,7 +185,7 @@ pyinstaller<span class="w"> </span>--clean<span class="w"> </span>--noconfirm<sp
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>--file<span class="w"> </span>Dockerfile<span class="w"> </span>--tag<span class="w"> </span>fdia:local<span class="w"> </span>.
 </pre></div>
 </div>
-<p>For Raspberry Pi deployment, additional GPIO options are required. See <span class="xref myst">Running the Docker container on Raspberry Pi</span>.</p>
+<p>For Raspberry Pi deployment, additional GPIO options are required. See <a class="reference internal" href="How_to_start_FDIA_Docker_container_on_Raspberry_Pi.html"><span class="std std-doc">Running the Docker container on Raspberry Pi</span></a>.</p>
 <p>To build a multi-platform OCI image archive for Linux AMD64, ARM64, and ARMv7 without publishing it to a registry, use Docker Buildx:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>buildx<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>fdia-builder<span class="w"> </span>--use
 docker<span class="w"> </span>buildx<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>

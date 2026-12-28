@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.32 - Release 2.1.32 (2026-12-19)
+
+#### Changes
+- Bump pyyaml from 6.0.4 to 6.0.5 (#291)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/50536782875
+
+
+
 ## 2.1.31 - Release 2.1.31 (2026-12-14)
 
 #### Changes
@@ -599,15 +612,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 - fix: requirements.txt to reduce vulnerabilities (#247)
 
 **Version bump type:** patch
-
-
-
-## 1.11.9 - Release 1.11.9 (2026-01-07)
-
-#### Changes
-- Scheduled weekly dependency update for week 01 (#246)
-
-**Version bump type:** default patch
 
 
 
