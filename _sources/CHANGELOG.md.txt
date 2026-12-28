@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.33 - Release 2.1.33 (2026-12-28)
+
+#### Changes
+- Bump myst-parser from 5.2.0 to 5.2.1 (#292)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/52359724606
+
+
+
 ## 2.1.32 - Release 2.1.32 (2026-12-19)
 
 #### Changes
@@ -601,15 +614,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 
 #### Changes
 - fix: requirements.txt to reduce vulnerabilities (#248)
-
-**Version bump type:** patch
-
-
-
-## 1.11.10 - Release 1.11.10 (2026-01-11)
-
-#### Changes
-- fix: requirements.txt to reduce vulnerabilities (#247)
 
 **Version bump type:** patch
 
