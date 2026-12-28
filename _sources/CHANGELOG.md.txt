@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.34 - Release 2.1.34 (2026-12-28)
+
+#### Changes
+- Bump urllib3 from 2.8.0 to 2.8.1 (#293)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/52359949538
+
+
+
 ## 2.1.33 - Release 2.1.33 (2026-12-28)
 
 #### Changes
@@ -607,15 +620,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 - Fix/lib updates (#249)
 
 **Version bump type:** default patch
-
-
-
-## 1.11.11 - Release 1.11.11 (2026-02-15)
-
-#### Changes
-- fix: requirements.txt to reduce vulnerabilities (#248)
-
-**Version bump type:** patch
 
 
 
