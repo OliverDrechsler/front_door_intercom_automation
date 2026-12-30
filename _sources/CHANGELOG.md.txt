@@ -1,5 +1,31 @@
 # ChangeLog
 
+## 2.1.36 - Release 2.1.36 (2026-12-28)
+
+#### Changes
+- Bump blinkpy from 0.26.0 to 0.26.1 (#295)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/52360114506
+
+
+
+## 2.1.35 - Release 2.1.35 (2026-12-28)
+
+#### Changes
+- Bump sphinx-rtd-theme from 3.1.0 to 3.1.1 (#294)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/52360016254
+
+
+
 ## 2.1.34 - Release 2.1.34 (2026-12-28)
 
 #### Changes
@@ -599,25 +625,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 
 #### Changes
 - Fix/lib update (#251)
-
-**Version bump type:** default patch
-
-
-
-## 1.11.13 - Release 1.11.13 (2026-04-14)
-
-#### Changes
-- updates & readme (#250)
-- bump version & lib updated
-
-**Version bump type:** default patch
-
-
-
-## 1.11.12 - Release 1.11.12 (2026-02-15)
-
-#### Changes
-- Fix/lib updates (#249)
 
 **Version bump type:** default patch
 
