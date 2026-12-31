@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.37 - Release 2.1.37 (2026-12-30)
+
+#### Changes
+- Bump blinkpy from 0.26.1 to 0.26.2 (#296)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/52723949751
+
+
+
 ## 2.1.36 - Release 2.1.36 (2026-12-28)
 
 #### Changes
@@ -618,15 +631,6 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 - feature / breaking change / refactor code / picam api change / pipelines changes / GitHub pges changes (#252)
 
 **Version bump type:** minor
-
-
-
-## 1.11.14 - Release 1.11.14 (2026-05-12)
-
-#### Changes
-- Fix/lib update (#251)
-
-**Version bump type:** default patch
 
 
 
