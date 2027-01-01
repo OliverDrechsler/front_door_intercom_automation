@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.2.0 - Release 2.2.0 (2027-01-01)
+
+#### Changes
+- feature/blink_camera_refesh_config_option: savepoint (#299)
+
+**Version bump type:** minor
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/53195810320
+
+
+
 ## 2.1.39 - Release 2.1.39 (2027-01-01)
 
 #### Changes
@@ -594,17 +607,5 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 - include codeql-config-yml
 
 **Version bump type:** default patch
-
-
-## 2.0.1 - Release 2.0.1 (2026-06-05)
-
-#### Changes
-- Feature/new build artifacts and docker container pipelines (#253)
-- small readme update
-- fixed and improved pipelines security
-
-**Version bump type:** patch
-
-
 
 
