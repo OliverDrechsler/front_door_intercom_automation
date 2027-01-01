@@ -319,6 +319,7 @@ class TestConfiguration(unittest.TestCase):
         self.assertTrue(result["blink"]["enabled"])
         self.assertTrue(result["blink"]["night_vision"])
         self.assertTrue(result["blink"]["image_brightening"])
+        self.assertFalse(result["blink"]["refresh_after_snapshot"])
         self.assertTrue(result["picam"]["enabled"])
         self.assertTrue(result["picam"]["night_vision"])
         self.assertTrue(result["picam"]["image_brightening"])
@@ -345,6 +346,16 @@ class TestConfiguration(unittest.TestCase):
         self.assertFalse(result)
         self.assertFalse(self.config.blink_night_vision)
         self.assertFalse(self.config.config["blink"]["night_vision"])
+        mock_write.assert_called_once()
+
+    @patch.object(Configuration, '_Configuration__write_full_yaml_config')
+    def test_set_blink_refresh_after_snapshot(self, mock_write):
+        result = self.config.set_camera_bool_option("blink", "refresh_after_snapshot", True)
+
+        self.assertTrue(result)
+        self.assertTrue(self.config.blink_refresh_after_snapshot)
+        self.assertTrue(self.config.get_camera_config_state()["blink"]["refresh_after_snapshot"])
+        self.assertTrue(self.config.config["blink"]["refresh_after_snapshot"])
         mock_write.assert_called_once()
 
     @patch.object(Configuration, '_Configuration__write_full_yaml_config')

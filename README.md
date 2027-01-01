@@ -403,6 +403,7 @@ Telegram users:
     - `blink enabled`
     - `blink night_vision`
     - `blink image_brightening`
+    - `blink refresh_after_snapshot`
     - `picam enabled`
     - `picam night_vision`
     - `picam image_brightening`
