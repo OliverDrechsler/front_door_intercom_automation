@@ -118,6 +118,7 @@ class TestConfiguration(unittest.TestCase):
         self.assertEqual(self.config.blink_name, 'dummy_blink')
         self.assertEqual(self.config.blink_config_file, '/dummy/base/path/blink_config.yaml')
         self.assertEqual(self.config.blink_night_vision, True)
+        self.assertFalse(self.config.blink_refresh_after_snapshot)
         self.assertEqual(self.config.picam_enabled, True)
         self.assertEqual(self.config.picam_url, 'http://picam.url')
         self.assertEqual(self.config.picam_image_width, 640)

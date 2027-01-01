@@ -566,15 +566,15 @@ class Camera:
             camera = self.blink.cameras[self.config.blink_name]
             logger.debug("take a snpshot")
             await camera.snap_picture()  # Take a new picture with the camera
-            self.logger.debug("refresh blink server info")
-            await asyncio.sleep(delay=2)
-            # time.sleep(2)  # wait for blink class instance refresh interval to be done
-            refresh_result: bool = await self.blink.refresh(
-                force=True
-            )  # refresh Server info
-            if not refresh_result:
-                self.logger.error("an error occured during blink refresh")
-                return False
+            if self.config.blink_refresh_after_snapshot:
+                self.logger.debug("refresh blink server info")
+                await asyncio.sleep(delay=2)
+                refresh_result: bool = await self.blink.refresh(
+                    force=True
+                )  # refresh Server info
+                if not refresh_result:
+                    self.logger.error("an error occured during blink refresh")
+                    return False
             if os.path.exists(self.config.photo_image_path):
                 self.logger.debug(
                     "a file already exists and will be deleted before hand"

@@ -239,6 +239,7 @@ class AsyncCameraTestSuite(unittest.IsolatedAsyncioTestCase):
         mock_camera_instance.image_to_file = AsyncMock()
         self.camera._Camera__detect_daylight = MagicMock(return_value=True)
         self.config.blink_image_brightning = True
+        self.config.blink_refresh_after_snapshot = True
         self.camera._Camera__adjust_image = MagicMock(return_value=True)
 
         # Mock the ClientSession instance
@@ -277,12 +278,36 @@ class AsyncCameraTestSuite(unittest.IsolatedAsyncioTestCase):
         mock_blink_instance.cameras = {self.config.blink_name: mock_camera}
         mock_blink_instance.refresh = AsyncMock(side_effect=Exception("Refresh failed"))
         self.camera.blink = mock_blink_instance
+        self.config.blink_refresh_after_snapshot = True
 
         result = await self.camera._Camera__blink_snapshot()
 
         self.assertFalse(result)
         mock_blink_instance.refresh.assert_called_with(force=True)
         self.mock_logger_error.assert_any_call("Error: Refresh failed")
+
+    @patch('camera.camera.asyncio.sleep', new_callable=AsyncMock)
+    @patch('camera.camera.os.path.exists', return_value=True)
+    @patch('camera.camera.os.remove')
+    async def test_blink_snapshot_without_refresh(self, mock_remove, mock_exists, mock_sleep):
+        mock_blink = MagicMock()
+        mock_blink.refresh = AsyncMock()
+        mock_camera = MagicMock()
+        mock_camera.snap_picture = AsyncMock()
+        mock_camera.image_to_file = AsyncMock()
+        mock_blink.cameras = {self.config.blink_name: mock_camera}
+        self.camera.blink = mock_blink
+        self.config.blink_refresh_after_snapshot = False
+        self.camera._Camera__detect_daylight = MagicMock(return_value=True)
+
+        result = await self.camera._Camera__blink_snapshot()
+
+        self.assertTrue(result)
+        mock_camera.snap_picture.assert_awaited_once()
+        mock_blink.refresh.assert_not_awaited()
+        mock_sleep.assert_not_awaited()
+        mock_camera.image_to_file.assert_awaited_once_with(self.config.photo_image_path)
+        mock_remove.assert_called_once_with(self.config.photo_image_path)
 
     @patch('camera.camera.Blink', autospec=False)
     @patch('camera.camera.aiohttp.ClientSession', autospec=False)
@@ -324,6 +349,7 @@ class AsyncCameraTestSuite(unittest.IsolatedAsyncioTestCase):
         mock_client_session_instance = mock_client_session.return_value
         self.camera.session = mock_client_session_instance
         self.camera.blink = mock_blink_instance
+        self.config.blink_refresh_after_snapshot = True
 
         result = await self.camera._Camera__blink_snapshot()
 

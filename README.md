@@ -3,7 +3,6 @@
 [![Sonar Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=OliverDrechsler_front_door_intercom_automation&metric=alert_status)](https://sonarcloud.io/dashboard?id=OliverDrechsler_front_door_intercom_automation)
 [![CodeCov](https://codecov.io/gh/OliverDrechsler/front_door_intercom_automation/branch/master/graph/badge.svg)](https://codecov.io/gh/OliverDrechsler/front_door_intercom_automation)
 
-![Static Badge](https://img.shields.io/badge/Python-v.3.10-green)
 ![Static Badge](https://img.shields.io/badge/Python-v.3.11-green)
 ![Static Badge](https://img.shields.io/badge/Python-v.3.12-green)  
 ![Static Badge](https://img.shields.io/badge/Python-v.3.13-green)
@@ -51,6 +50,7 @@ Opening relais board can be buyed and must just be wired.
     - [System service setup](#system-service-setup)
     - [Configuration - config files](#configuration---config-files)
     - [config.yaml - config\_template.yaml](#configyaml---config_templateyaml)
+      - [Optional Blink snapshot refresh](#optional-blink-snapshot-refresh)
     - [blink\_config.json](#blink_configjson)
     - [Setup OTP](#setup-otp)
   - [Cameras](#cameras)
@@ -302,6 +302,21 @@ Copy config_template.yaml to config.yaml into project root folder.
   
 In this yaml file you'll find after `#` comments / hints for which the line is what to configure.  
   
+#### Optional Blink snapshot refresh
+
+The `blink.refresh_after_snapshot` option controls whether the application refreshes Blink server
+information after taking a snapshot and before downloading its image:
+
+```yaml
+blink:
+  refresh_after_snapshot: false
+```
+
+Set it to `true` to wait two seconds and force a Blink server refresh. Set it to `false` to skip
+the wait and refresh and continue directly to downloading the snapshot image. If the option is
+missing from `config.yaml`, it defaults to `false`; existing configuration files therefore remain
+compatible and do not need to add this option. The setting is shown in `config_template.yaml`.
+
 ### blink_config.json
 
 If you have configured in the `config.yaml` your blink camera  
