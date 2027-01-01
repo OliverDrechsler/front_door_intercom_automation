@@ -61,7 +61,10 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#system-service-setup">System service setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#configuration-config-files">Configuration - config files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#config-yaml-config-template-yaml">config.yaml - config_template.yaml</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#config-yaml-config-template-yaml">config.yaml - config_template.yaml</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional-blink-snapshot-refresh">Optional Blink snapshot refresh</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#blink-config-json">blink_config.json</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#setup-otp">Setup OTP</a></li>
 </ul>
@@ -173,8 +176,7 @@
 <a class="reference external" href="https://snyk.io/test/github/OliverDrechsler/front_door_intercom_automation"><img alt="Synk security" src="https://snyk.io/test/github/OliverDrechsler/front_door_intercom_automation/badge.svg" /></a>
 <a class="reference external" href="https://sonarcloud.io/dashboard?id=OliverDrechsler_front_door_intercom_automation"><img alt="Sonar Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=OliverDrechsler_front_door_intercom_automation&amp;metric=alert_status" /></a>
 <a class="reference external" href="https://codecov.io/gh/OliverDrechsler/front_door_intercom_automation"><img alt="CodeCov" src="https://codecov.io/gh/OliverDrechsler/front_door_intercom_automation/branch/master/graph/badge.svg" /></a></p>
-<p><img alt="Static Badge" src="https://img.shields.io/badge/Python-v.3.10-green" />
-<img alt="Static Badge" src="https://img.shields.io/badge/Python-v.3.11-green" />
+<p><img alt="Static Badge" src="https://img.shields.io/badge/Python-v.3.11-green" />
 <img alt="Static Badge" src="https://img.shields.io/badge/Python-v.3.12-green" /><br />
 <img alt="Static Badge" src="https://img.shields.io/badge/Python-v.3.13-green" />
 <img alt="Static Badge" src="https://img.shields.io/badge/Python-v.3.14-green" /></p>
@@ -221,7 +223,11 @@ Opening relais board can be buyed and must just be wired.</p>
 </li>
 <li><p><a class="reference internal" href="#system-service-setup"><span class="xref myst">System service setup</span></a></p></li>
 <li><p><a class="reference internal" href="#configuration---config-files"><span class="xref myst">Configuration - config files</span></a></p></li>
-<li><p><a class="reference internal" href="#configyaml---config_templateyaml"><span class="xref myst">config.yaml - config_template.yaml</span></a></p></li>
+<li><p><a class="reference internal" href="#configyaml---config_templateyaml"><span class="xref myst">config.yaml - config_template.yaml</span></a></p>
+<ul>
+<li><p><a class="reference internal" href="#optional-blink-snapshot-refresh"><span class="xref myst">Optional Blink snapshot refresh</span></a></p></li>
+</ul>
+</li>
 <li><p><a class="reference internal" href="#blink_configjson"><span class="xref myst">blink_config.json</span></a></p></li>
 <li><p><a class="reference internal" href="#setup-otp"><span class="xref myst">Setup OTP</span></a></p></li>
 </ul>
@@ -563,6 +569,19 @@ Enable system service with <code class="docutils literal notranslate"><span clas
 Copy config_template.yaml to config.yaml into project root folder.<br />
 <code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">config_template.yaml</span> <span class="pre">config.yaml</span></code></p>
 <p>In this yaml file you’ll find after <code class="docutils literal notranslate"><span class="pre">#</span></code> comments / hints for which the line is what to configure.</p>
+<section id="optional-blink-snapshot-refresh">
+<h4>Optional Blink snapshot refresh<a class="headerlink" href="#optional-blink-snapshot-refresh" title="Link to this heading"></a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">blink.refresh_after_snapshot</span></code> option controls whether the application refreshes Blink server
+information after taking a snapshot and before downloading its image:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">blink</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">refresh_after_snapshot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+<p>Set it to <code class="docutils literal notranslate"><span class="pre">true</span></code> to wait two seconds and force a Blink server refresh. Set it to <code class="docutils literal notranslate"><span class="pre">false</span></code> to skip
+the wait and refresh and continue directly to downloading the snapshot image. If the option is
+missing from <code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>, it defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>; existing configuration files therefore remain
+compatible and do not need to add this option. The setting is shown in <code class="docutils literal notranslate"><span class="pre">config_template.yaml</span></code>.</p>
+</section>
 </section>
 <section id="blink-config-json">
 <h3>blink_config.json<a class="headerlink" href="#blink-config-json" title="Link to this heading"></a></h3>

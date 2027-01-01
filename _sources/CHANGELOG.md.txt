@@ -1,5 +1,18 @@
 # ChangeLog
 
+## 2.1.39 - Release 2.1.39 (2027-01-01)
+
+#### Changes
+- Bump blinkpy from 0.26.2 to 0.27.0 (#298)
+
+**Version bump type:** default patch
+
+#### CI Build
+CI workflow run:
+https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/53117575203
+
+
+
 ## 2.1.38 - Release 2.1.38 (2026-12-31)
 
 #### Changes
@@ -593,48 +606,5 @@ https://github.com/OliverDrechsler/front_door_intercom_automation/actions/runs/3
 **Version bump type:** patch
 
 
-
-
-## 2.0.0 - 2.0.0 (2026-06-03)
-
-## Breaking changes
-
-- [picam_api_2](https://github.com/OliverDrechsler/PiCam_API_2/) breaking change adjustment for response / request model according to breaking change there
-
-## Fixes
-
-- update library versions
-- fixed vscode pytest detection
-- fix pyproject and make file settings
-- fixed unit tests and added new onces
-
-## Features
-
-- refactored and improved flask web security
-- removed TOTP tin telegram reply message
-- refactor internal method names
-- code refactor and improvements
-- small web refactor improvement
-
-## Pipelines
-
-- fix pipeline ruff errors
-- fix pipeline build log errors
-- improved pipeline security
-
-## Documentation
-
-- added contribution readme for local development with branches
-- updated readme
-- updated and refactored github pages build pipeline
-
-<!-- Release notes generated using configuration in .github/release.yml at master -->
-
-### What's Changed
-#### 🏕 Features
-* feature / breaking change / refactor code / picam api change / pipelines changes / GitHub pges changes by @OliverDrechsler in https://github.com/OliverDrechsler/front_door_intercom_automation/pull/252
-
-
-**Full Changelog**: https://github.com/OliverDrechsler/front_door_intercom_automation/compare/1.11.14...2.0.0
 
 
