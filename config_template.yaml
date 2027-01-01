@@ -55,6 +55,7 @@ blink:
   night_vision: True
   # Please only enable (True) when night_vision is disabled (False) but it will be only adjusted at night
   image_brightening: True # if True, image will be brightened
+  refresh_after_snapshot: False # refresh Blink server info after taking a snapshot; omitted options default to False
 
 picam:
   enabled: False    # PiCam enabled ?

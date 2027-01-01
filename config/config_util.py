@@ -78,6 +78,7 @@ class Configuration:
         self.blink_config_file: str = self.__resolve_runtime_path(self.config["blink"]["config_file"])
         self.blink_night_vision: bool = self.config["blink"]["night_vision"]
         self.blink_image_brightening: bool = self.config["blink"].get("image_brightening", False) # optional value see config_template.yaml for more information
+        self.blink_refresh_after_snapshot: bool = self.config["blink"].get("refresh_after_snapshot", False)
 
         self.picam_enabled: bool = self.config["picam"]["enabled"]
         self.picam_url: str = self.config["picam"]["url"]
