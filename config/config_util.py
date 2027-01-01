@@ -289,6 +289,7 @@ class Configuration:
                 "enabled": self.blink_enabled,
                 "night_vision": self.blink_night_vision,
                 "image_brightening": self.blink_image_brightening,
+                "refresh_after_snapshot": self.blink_refresh_after_snapshot,
             },
             "picam": {
                 "enabled": self.picam_enabled,
@@ -327,6 +328,7 @@ class Configuration:
                 "enabled": "blink_enabled",
                 "night_vision": "blink_night_vision",
                 "image_brightening": "blink_image_brightening",
+                "refresh_after_snapshot": "blink_refresh_after_snapshot",
             },
             "picam": {
                 "enabled": "picam_enabled",

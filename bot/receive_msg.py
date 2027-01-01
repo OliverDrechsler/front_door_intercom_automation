@@ -291,6 +291,7 @@ class ReceivingMessage():
             f"blink.enabled: {state['blink']['enabled']}\n"
             f"blink.night_vision: {state['blink']['night_vision']}\n"
             f"blink.image_brightening: {state['blink']['image_brightening']}\n"
+            f"blink.refresh_after_snapshot: {state['blink']['refresh_after_snapshot']}\n"
             f"picam.enabled: {state['picam']['enabled']}\n"
             f"picam.night_vision: {state['picam']['night_vision']}\n"
             f"picam.image_brightening: {state['picam']['image_brightening']}\n"

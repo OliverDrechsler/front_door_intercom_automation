@@ -392,7 +392,12 @@ class TestReceivingMessage(unittest.TestCase):
         self.receiving_message._ReceivingMessage__get_allowed = MagicMock(return_value=True)
         self.config.get_camera_config_state = MagicMock(return_value={
             "photo_general": {"default_camera_type": "blink", "enable_detect_daylight": True},
-            "blink": {"enabled": True, "night_vision": False, "image_brightening": True},
+            "blink": {
+                "enabled": True,
+                "night_vision": False,
+                "image_brightening": True,
+                "refresh_after_snapshot": False,
+            },
             "picam": {"enabled": True, "night_vision": True, "image_brightening": False},
             "telegram": {"take_photo_on_door_open_request": True},
             "web": {"take_photo_on_door_open_request": True},
@@ -404,6 +409,7 @@ class TestReceivingMessage(unittest.TestCase):
         kwargs = self.bot.reply_to.call_args.kwargs
         self.assertIn("photo_general.default_camera_type: blink", kwargs["text"])
         self.assertIn("blink.night_vision: False", kwargs["text"])
+        self.assertIn("blink.refresh_after_snapshot: False", kwargs["text"])
 
     @patch('telebot.types.Message')
     def test_switch_camera_calls_config_for_admin(self, MockMessage):
@@ -435,6 +441,26 @@ class TestReceivingMessage(unittest.TestCase):
             section="blink", option="night_vision", value=False
         )
         self.bot.reply_to.assert_called_once_with(message=mock_message, text="blink.night_vision set to False")
+
+    @patch('telebot.types.Message')
+    def test_set_camera_config_updates_blink_snapshot_refresh(self, MockMessage):
+        mock_message = MockMessage()
+        mock_message.chat.id = "123456"
+        mock_message.from_user.id = "333"
+        mock_message.text = "/camera_set blink refresh_after_snapshot on"
+
+        self.receiving_message._ReceivingMessage__is_admin = MagicMock(return_value=True)
+        self.config.set_camera_bool_option = MagicMock(return_value=True)
+
+        self.receiving_message.set_camera_config(mock_message)
+
+        self.config.set_camera_bool_option.assert_called_once_with(
+            section="blink", option="refresh_after_snapshot", value=True
+        )
+        self.bot.reply_to.assert_called_once_with(
+            message=mock_message,
+            text="blink.refresh_after_snapshot set to True",
+        )
 
     @patch('telebot.types.Message')
     def test_set_camera_config_invalid_usage(self, MockMessage):
